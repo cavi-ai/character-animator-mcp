@@ -36,10 +36,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/cavi-ai/character-animator-mcp#readme"
-Repository = "https://github.com/cavi-ai/character-animator-mcp"
-Issues = "https://github.com/cavi-ai/character-animator-mcp/issues"
-Changelog = "https://github.com/cavi-ai/character-animator-mcp/blob/main/CHANGELOG.md"
+Homepage = "https://cavi-ai.xyz/products/character-animator-mcp/"
+Documentation = "https://cavi-ai.xyz/docs/character-animator-mcp/"
+Issues = "https://cavi-ai.xyz/about/"
 
 [project.scripts]
 cavi-character-animator-mcp = "cavi_character_animator_mcp.server:main"
