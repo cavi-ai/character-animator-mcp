@@ -2,7 +2,7 @@
 
 ## Turn recorded dialogue into a take you can still edit.
 
-![A mouse voice actor performs at a microphone as a crocodile puppet fills the monitor.](https://raw.githubusercontent.com/cavi-ai/character-animator-mcp/main/assets/character-animator-mcp-hero.png)
+![A mouse voice actor performs at a microphone as a crocodile puppet fills the monitor.](https://cavi-ai.xyz/docs-assets/character-animator-mcp/39ed0207a0e6559a60602caa1279839e0ec6993d/assets/character-animator-mcp-hero.png)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![PyPI weekly downloads](https://img.shields.io/pypi/dw/cavi-character-animator-mcp?label=PyPI%20downloads%2Fweek)](https://pypi.org/project/cavi-character-animator-mcp/)
 
