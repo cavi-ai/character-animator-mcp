@@ -199,11 +199,12 @@ class DocumentationTests(unittest.TestCase):
                     broken.append(f"{page} -> {target}")
         self.assertEqual(broken, [])
 
-    def test_page_links_stay_in_the_docs_or_on_github(self):
+    def test_page_links_stay_in_the_docs_or_link_to_cavi_repositories(self):
+        cavi_git_origins = ("https://github.com/cavi-ai/", "https://git.cavi-ai.xyz/cavi-ai/")
         outside = []
         for page in list_files_recursive(PAGES):
             for target in re.findall(r"\]\(([^)\s]+)\)", (PAGES / page).read_text()):
-                if re.match(r"^[a-z]+:", target) and not target.startswith("https://github.com/cavi-ai/"):
+                if re.match(r"^[a-z]+:", target) and not target.startswith(cavi_git_origins):
                     outside.append(f"{page} -> {target}")
         self.assertEqual(outside, [])
 
