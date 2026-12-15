@@ -5,7 +5,7 @@ This documentation is for `cavi-character-animator-mcp` {{PRODUCT_VERSION}}, rel
 
 Versions follow Semantic Versioning and come from git tags. Before 1.0, the tool surface and result fields can
 still change, and security fixes go to the latest minor release and `main`. Every change is recorded in the
-repository [CHANGELOG.md](https://github.com/cavi-ai/character-animator-mcp/blob/main/CHANGELOG.md).
+repository [CHANGELOG.md](https://git.cavi-ai.xyz/cavi-ai/character-animator-mcp/src/branch/main/CHANGELOG.md).
 
 ## What was checked
 
