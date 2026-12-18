@@ -200,7 +200,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(broken, [])
 
     def test_page_links_stay_in_the_docs_or_link_to_cavi_repositories(self):
-        cavi_git_origins = ("https://github.com/cavi-ai/", "https://git.cavi-ai.xyz/cavi-ai/")
+        cavi_git_origins = ("https://github.com/cavi-ai/",)
         outside = []
         for page in list_files_recursive(PAGES):
             for target in re.findall(r"\]\(([^)\s]+)\)", (PAGES / page).read_text()):
