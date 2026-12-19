@@ -48,4 +48,4 @@ unknown outcome stays recorded until you resolve it.
 ## Reporting a problem
 
 Report vulnerabilities privately as described in the repository's
-[SECURITY.md](https://git.cavi-ai.xyz/cavi-ai/character-animator-mcp/src/branch/main/SECURITY.md).
+[SECURITY.md](https://github.com/cavi-ai/character-animator-mcp/blob/main/SECURITY.md).

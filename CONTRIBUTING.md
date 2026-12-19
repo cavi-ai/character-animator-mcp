@@ -7,7 +7,7 @@ This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 Install Python 3.15 or newer and [uv](https://docs.astral.sh/uv/), then:
 
 ```bash
-git clone https://git.cavi-ai.xyz/cavi-ai/character-animator-mcp.git
+git clone https://github.com/cavi-ai/character-animator-mcp.git
 cd character-animator-mcp
 uv sync --locked --dev
 ```
@@ -31,7 +31,7 @@ or the tool reference differs from the registered tools, or when the error codes
 request as the code.
 
 The evaluations need Node.js and the MCP Eval executable (`npm install`, or `MCPEVAL_EXECUTABLE` set to a build of
-[cavi-ai/mcp-eval](https://git.cavi-ai.xyz/cavi-ai/mcp-eval)):
+[cavi-ai/mcp-eval](https://github.com/cavi-ai/mcp-eval)):
 
 ```bash
 npm install --no-audit --no-fund --package-lock=false
