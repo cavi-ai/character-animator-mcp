@@ -4,6 +4,13 @@ Versions come from git tags; a pull request adds its lines under Unreleased and 
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-26
+
+### Fixed
+
+- Bringing Character Animator to the front recognizes its focused sheet or window, including a window drawn in more than one on-screen layer.
+- Mission Control focus works on macOS 26, where the Mission Control launcher exits as soon as it opens.
+
 ## 0.2.0 - 2026-11-21
 
 ### Added
