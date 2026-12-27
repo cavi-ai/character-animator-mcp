@@ -70,13 +70,3 @@ jobs:
           name: mcp-eval-reports
           path: .tmp/evals/*/*.json
           if-no-files-found: error
-
-  pin-consumers:
-    needs: [unit, evals]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    permissions: {}
-    uses: cavi-ai/mcp-core/.github/workflows/pin-consumers.yml@main
-    with:
-      consumers: '["cartoon-pipeline"]'
-    secrets:
-      token: ${{ secrets.CONSUMER_DISPATCH_TOKEN }}
