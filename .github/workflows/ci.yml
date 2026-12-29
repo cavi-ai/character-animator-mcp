@@ -3,7 +3,13 @@ name: CI
 on:
   push:
     branches: [main]
+    paths: &ci-paths
+      - "**"
+      - "!**/*.md"
+      - "docs/**"
+      - "README.md"
   pull_request:
+    paths: *ci-paths
   workflow_dispatch:
 
 permissions: {}
@@ -13,8 +19,39 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name != 'workflow_dispatch'
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: classify
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          range="$BASE_SHA..$HEAD_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            range="$BASE_SHA...$HEAD_SHA"
+          fi
+          if [[ -n "$BASE_SHA" ]] && git diff --quiet --no-renames "$range" -- . \
+              ':(exclude,glob)docs/**' ':(exclude,glob)**/*.md'; then
+            echo 'docs_only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
+          fi
+
   unit:
     name: unit
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     # The package is macOS-only and builds a Swift helper; the macOS 15 image's Swift compiler crashes on it.
     runs-on: macos-26-intel
     timeout-minutes: 20
@@ -32,6 +69,7 @@ jobs:
 
   evals:
     name: evals
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -45,15 +83,21 @@ jobs:
         with:
           python-version: "3.15"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: needs.changes.outputs.docs_only != 'true'
         with:
           node-version: "22"
       - run: uv sync --locked --dev
       - run: uv run --locked ruff check .
+        if: needs.changes.outputs.docs_only != 'true'
       - name: Build and verify the documentation
         run: |
           uv run --locked python -m scripts.docs.build
           uv run --locked python -m scripts.docs.verify
+      - name: Test documentation and README contracts
+        if: needs.changes.outputs.docs_only == 'true'
+        run: uv run --locked python -m unittest discover -s tests -p test_docs.py
       - name: Build MCP Eval from main
+        if: needs.changes.outputs.docs_only != 'true'
         run: |
           cargo install --locked --git https://github.com/cavi-ai/mcp-eval --branch main \
             --root "$RUNNER_TEMP/mcp-eval" mcpeval
@@ -64,8 +108,9 @@ jobs:
           mkdir -p .tmp/evals/evaluator
           cp "$RUNNER_TEMP/mcp-eval/.crates2.json" .tmp/evals/evaluator/cargo-install.json
       - run: npm run eval
+        if: needs.changes.outputs.docs_only != 'true'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: always() && needs.changes.outputs.docs_only != 'true'
         with:
           name: mcp-eval-reports
           path: .tmp/evals/*/*.json
